@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Home</title>
+    <link rel="stylesheet" th:href="@{/css/account.css}">
+    <link rel="shortcut icon" href="#">
+</head>
+<body>
+    <div class="topnav">
+
+    </div>
+    <div>
+        <h1>About Me</h1>
+        <form action="#" th:action="@{/updateAboutMe}" th:object="${user}" method="post">
+            <textarea th:field="*{aboutMe}" name="aboutMe" placeholder="Write about yourself here..."
+                    rows="25" cols="50"></textarea>
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</body>

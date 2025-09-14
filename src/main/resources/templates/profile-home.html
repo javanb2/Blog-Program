@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html  lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog</title>
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+    <link rel="shortcut icon" href="#">
+</head>
+<body>
+
+<div class="topnav">
+    <div>
+        <h1>BlogNest</h1>
+    </div>
+    <div class="push">
+        <div>
+            <form>
+                <div class="search-bar">
+                    <input class="search-bar" type="text" name="Search" placeholder="Search">
+                </div>
+                <div class="search-button">
+                    <input type="submit" value="Submit">
+                </div>
+            </form>
+        </div>
+
+        <div sec:authorize="isAuthenticated()">
+            <form action="#" th:action="@{/logout}" method="post">
+                <input type="submit" value="Logout">
+            </form>
+            <form action="#" th:action="@{/createPost}" method="get">
+                <input type="submit" value="Create New Post">
+            </form>
+        </div>
+
+        <div sec:authorize="isAnonymous()">
+            <form class="login-button" action="#" th:action="@{/login}" method="get">
+                <input type="submit" value="Login">
+            </form>
+        </div>
+    </div>
+</div>
+    <h2 th:text="${userName}"></h2>
+
+        <div class="post-container" th:each="post: ${postList}">
+            <span class="title" th:text="${post.title}"></span>
+            <span class="date" th:text="${post.publishedDate}"></span>
+            <span class="post-content" th:text="${post.blogPost}"></span>
+        </div>
+    </tbody>
+</body>

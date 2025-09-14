@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Home</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="shortcut icon" href="#">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="topnav">
+        <div>
+            <h1>BlogNest</h1>
+        </div>
+        <div class="push">
+            <div>
+                <form th:action="@{/search}">
+                    <div class="search-bar">
+                        <input class="search-bar" type="text" placeholder="Search" th:name="query">
+                    </div>
+                    <div class="search-button">
+                        <input type="submit" value="Submit">
+                    </div>
+                </form>
+            </div>
+
+            <div sec:authorize="isAuthenticated()">
+                <form action="#" th:action="@{/logout}" method="post">
+                    <input type="submit" value="Logout">
+                </form>
+                <form action="#" th:action="@{/createPost}" method="get">
+                    <input type="submit" value="Create New Post">
+                </form>
+            </div>
+
+            <div sec:authorize="isAnonymous()">
+                <form class="login-button" action="#" th:action="@{/login}" method="get">
+                    <input type="submit" value="Login">
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="newsletter">
+        <img class="home-images" th:src="@{/images/home-image.jpg}"
+                     src="../images/home-image.jpg" alt="computers">
+        <div class="form-container">
+            <h2>Sign-Up For Our Newsletter</h2>
+            <a href="#" th:href="@{/showRegistrationForm}">
+                <button>Sign-up Now</button>
+            </a>
+        </div>
+    </div>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

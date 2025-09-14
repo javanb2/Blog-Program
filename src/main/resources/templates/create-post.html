@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html  lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog</title>
+    <link rel="stylesheet" th:href="@{/css/create-post.css}">
+    <link rel="shortcut icon" href="#">
+</head>
+<body>
+    <h1>Account Home</h1>
+    <div class="post-form">
+        <form th:action="@{/processPost}" th:object="${post}" method="post" enctype="multipart/form-data">
+            <input type="text" th:field="*{title}" name="blogTitle" placeholder="Title">
+            <textarea th:field="*{blogPost}" name="blogPost" placeholder="Write blog post here..."
+                      rows="25" cols="100"></textarea>
+            <input type="file" id="image" name="image"/>
+            <label for="image">Choose File</label>
+
+            <input type="hidden" th:field="*{userId}">
+            <input type="hidden" th:field="*{publishedDate}">
+
+            <input type="submit" value="Post">
+        </form>
+    </div>
+</body>
+</html>

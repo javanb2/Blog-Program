@@ -1,0 +1,91 @@
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+body {
+    margin: 0;
+}
+
+html {
+    background-color: #96B7C8;
+}
+
+.topnav h1 {
+    margin-left: 1em;
+    font-family: 'Arvo', serif;
+}
+
+.login-button {
+    margin-right: 1em;
+}
+
+.topnav {
+    display: flex;
+    align-items: baseline;
+    background-color: white;
+}
+
+.push {
+    display: flex;
+    margin-left: auto;
+    flex-direction: row;
+}
+
+.push form, .push div {
+    display: flex;
+    align-items: center;
+    margin-left: 5px;
+}
+
+
+input[type="text"] {
+    line-height: 2em;
+    border-radius: 10px 0px, 0px, 10px;
+    border: none;
+}
+
+input[type="submit"] {
+    height: 2em;
+    transition-duration: 0.4s;
+    background-color: #4E4351;
+    border: none;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background-color: white;
+    color: #4E4351;
+}
+
+.search-bar {
+    border-style: solid;
+    border-color: #d4d4d4;
+    margin-right: 0;
+}
+
+.search-button {
+    margin-left: 0;
+}
+
+.post-container {
+    display: flex;
+    flex-direction: column;
+    border-style: solid;
+    border-bottom-style: hidden;
+    border-width: 3px;
+    width: 25em;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 2.5em;
+}
+
+.post-content {
+    border-width: 1px;
+    padding-top: 1.25em;
+    padding-bottom: 1.25em;
+    border-top-style: solid;
+    font-size: 1.15em;
+}

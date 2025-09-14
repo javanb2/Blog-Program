@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html  lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog</title>
+    <link rel="stylesheet" th:href="@{/css/post.css}">
+    <link rel="shortcut icon" href="#">
+</head>
+<body>
+    <div class="topnav">
+        <div>
+            <h1>BlogNest</h1>
+        </div>
+        <div class="push">
+            <div>
+                <form th:action="@{/search}">
+                    <div class="search-bar">
+                        <input class="search-bar" type="text" placeholder="Search" th:name="query">
+                    </div>
+                    <div class="search-button">
+                        <input type="submit" value="Submit">
+                    </div>
+                </form>
+            </div>
+
+            <div sec:authorize="isAuthenticated()">
+                <form action="#" th:action="@{/logout}" method="post">
+                    <input type="submit" value="Logout">
+                </form>
+                <form action="#" th:action="@{/createPost}" method="get">
+                    <input type="submit" value="Create New Post">
+                </form>
+            </div>
+
+            <div sec:authorize="isAnonymous()">
+                <form class="login-button" action="#" th:action="@{/login}" method="get">
+                    <input type="submit" value="Login">
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div th:each="post : ${postList}">
+            <a th:href="@{/post/{postId}(postId=${post.id})}">
+                <img th:src="${post.imageUrl}">
+            </a>
+            <a th:href="@{/post/{postId}(postId=${post.id})}">
+                <p th:text="${post.title}"></p>
+            </a>
+        </div>
+    </div>
+</body>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html  lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${post.title}"></title>
+    <link rel="stylesheet" th:href="@{/css/selected-post.css}">
+    <link rel="shortcut icon" href="#">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="topnav">
+        <div>
+            <h1>BlogNest</h1>
+        </div>
+        <div class="push">
+            <div>
+                <form th:action="@{/search}">
+                    <div class="search-bar">
+                        <input class="search-bar" type="text" placeholder="Search" th:name="query">
+                    </div>
+                    <div class="search-button">
+                        <input type="submit" value="Submit">
+                    </div>
+                </form>
+            </div>
+
+            <div sec:authorize="isAuthenticated()">
+                <form action="#" th:action="@{/logout}" method="post">
+                    <input type="submit" value="Logout">
+                </form>
+                <form action="#" th:action="@{/createPost}" method="get">
+                    <input type="submit" value="Create New Post">
+                </form>
+            </div>
+
+            <div sec:authorize="isAnonymous()">
+                <form class="login-button" action="#" th:action="@{/login}" method="get">
+                    <input type="submit" value="Login">
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="parent">
+        <div class="div1">
+            <h2 class="blog-title" th:text="${post.title}"></h2>
+            <img class="blog-photo" th:src="${post.imageUrl}"/>
+            <pre th:text="${post.blogPost}"></pre>
+        </div>
+
+        <div class="div2">
+            <h3>More From this Author</h3>
+        </div>
+
+        <div class="div3">
+            <h3>About Me</h3>
+            <img class="profile-picture" th:src="${user.imageUrl}"/>
+            <pre th:text="${user.aboutMe}"></pre>
+        </div>
+    </div>
+</body>
+</html>

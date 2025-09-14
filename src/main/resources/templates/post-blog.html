@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="shortcut icon" href="#">
+</head>
+<body>
+<ul>
+    <li th:text="'Titel: ' + ${post.title}"></li>
+    <li th:text="'Post Content: ' + ${post.blogPost}"></li>
+    <li th:text="'userID: ' + ${post.userId}"></li>
+    <li th:text="'Date Posted: ' + ${post.publishedDate}"></li>
+</ul>
+</body>
+</html>

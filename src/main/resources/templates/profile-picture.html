@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Home</title>
+    <link rel="shortcut icon" href="#">
+</head>
+<body>
+    <div class="topnav">
+        <div>
+            <h1>BlogNest</h1>
+        </div>
+        <div class="push">
+            <div>
+                <form th:action="@{/search}">
+                    <div class="search-bar">
+                        <input class="search-bar" type="text" placeholder="Search" th:name="query">
+                    </div>
+                    <div class="search-button">
+                        <input type="submit" value="Submit">
+                    </div>
+                </form>
+            </div>
+
+            <div sec:authorize="isAuthenticated()">
+                <form action="#" th:action="@{/logout}" method="post">
+                    <input type="submit" value="Logout">
+                </form>
+                <form action="#" th:action="@{/createPost}" method="get">
+                    <input type="submit" value="Create New Post">
+                </form>
+            </div>
+
+            <div sec:authorize="isAnonymous()">
+                <form class="login-button" action="#" th:action="@{/login}" method="get">
+                    <input type="submit" value="Login">
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="post-form">
+        <form th:action="@{/updateProfilePic}" th:object="${user}" method="post" enctype="multipart/form-data">
+            <input type="file" id="image" name="image"/>
+            <label for="image">Choose File</label>
+
+            <input type="submit" value="Save">
+        </form>
+        <div th:if="${error}" th:text="${error}"></div>
+    </div>
+</body>
+</html>

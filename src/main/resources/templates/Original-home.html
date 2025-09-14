@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Home</title>
+</head>
+<body>
+    <h1>Blog Home</h1>
+
+    <form>
+        <input type="text" name="Search" placeholder="Search">
+        <input type="submit" value="Submit">
+    </form>
+
+    <div sec:authorize="isAuthenticated()">
+        <form action="#" th:action="@{/logout}" method="post">
+            <input type="submit" value="Logout">
+        </form>
+        <form action="#" th:action="@{/create-post}" method="get">
+            <input type="submit" value="Create New Post">
+        </form>
+    </div>
+
+    <div sec:authorize="isAnonymous()">
+        <form action="#" th:action="@{/login}" method="get">
+            <input type="submit" value="Login">
+        </form>
+    </div>
+</body>
+</html>

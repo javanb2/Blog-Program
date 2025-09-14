@@ -1,0 +1,113 @@
+body {
+    margin: 0px;
+}
+
+.topnav h1 {
+    margin-left: 1em;
+    font-family: 'Arvo', serif;
+    color: white;
+}
+
+.login-button {
+    margin-right: 1em;
+}
+
+.topnav {
+    display: flex;
+    align-items: baseline;
+    background-color: #004CB4;
+}
+
+.push {
+    display: flex;
+    margin-left: auto;
+    flex-direction: row;
+}
+
+.push form, .push div {
+    display: flex;
+    align-items: center;
+    margin-left: 5px;
+}
+
+
+input[type="text"] {
+    line-height: 2em;
+    border-radius: 10px 0px, 0px, 10px;
+    border: none;
+}
+
+input[type="submit"] {
+    height: 2em;
+    transition-duration: 0.4s;
+    background-color: #4E4351;
+    border: none;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background-color: white;
+    color: #4E4351;
+}
+
+.search-bar {
+    border-style: solid;
+    border-color: #d4d4d4;
+    margin-right: 0;
+}
+
+.search-button {
+    margin-left: 0;
+}
+
+.div1 pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: "Roboto", sans-serif;
+    font-size: 20px;
+}
+
+.div1 h2 {
+    font-family: "Work Sans", sans-serif;
+    font-size: 35px;
+}
+
+.blog-title {
+    text-align: center;
+
+}
+
+.parent {
+display: grid;
+grid-template-columns: repeat(11, 1fr) .5fr;
+grid-template-rows: .5fr repeat(9, 1fr);
+grid-column-gap: 0px;
+grid-row-gap: 0px;
+}
+
+.div1 { grid-area: 1 / 4 / 9 / 10; }
+.div2 { grid-area: 9 / 4 / 11 / 10; }
+.div3 {
+    padding: 20px;
+    border: 1px solid #eeeeee;
+    grid-area: 2 / 10 / auto / 12;
+    margin-left: 25px;
+}
+
+.div3 pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: "Roboto", sans-serif;
+    font-size: 15px;
+}
+
+.div3 h3 {
+    text-align: center;
+}
+
+.div3 img {
+    border-radius: 50%;
+    height: auto;
+    width: 100%;
+}
+

@@ -1,0 +1,10 @@
+.post-form form{
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    margin: 5px;
+}
+
+textarea {
+    white-space: pre;
+}
